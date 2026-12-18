@@ -1,0 +1,3 @@
+# The technical lead owns every path, so "Require review from Code Owners" in branch protection routes
+# every pull request to them.
+* @braxtonphillips
