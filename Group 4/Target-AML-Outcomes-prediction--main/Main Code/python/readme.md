@@ -1,0 +1,7 @@
+# TARGET-AML Modeling Notebook
+
+Open [TARGET_AML_Modeling.ipynb](TARGET_AML_Modeling.ipynb) in Jupyter and run the cells in order. The notebook imports NumPy, pandas, Matplotlib, SciPy, scikit-learn, and `MySQLdb` (provided by `mysqlclient`). Build [aml_model_table](../../02_Data_Preparation/README.md) first. Set the MySQL host and database in the connection cell for your environment and enter your credentials when prompted.
+
+The notebook verifies the SQL outcome, then uses a stratified 80/20 split of the 1,817 children with known outcomes. It trains on 1,453 patients and evaluates on 364 held-out patients. Within the training set, 10 repeated stratified splits are shared by both feature sets. Each repeat learns continuous-variable imputation and scaling from the fitting subset. The final models use age, WBC, marrow blasts, and peripheral blood blasts, with five diagnostic markers added to the second feature set. The notebook tunes tree depth and the polynomial degree of the clinical inputs for logistic regression using mean validation AUROC. It selects cutoffs by mean validation Youden's J across 41 values from 0.30 to 0.70.
+
+The notebook refits preprocessing and classifiers on the full training set and applies the selected cutoffs to the held-out test set, with a majority-class benchmark for comparison. See the [root README](../../README.md#held-out-results) for the saved results and the notebook for the full metrics, ROC panels, and confusion matrices.

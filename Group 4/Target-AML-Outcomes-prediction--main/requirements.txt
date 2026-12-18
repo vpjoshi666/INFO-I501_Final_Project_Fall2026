@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+nbclient
+nbformat
+ipykernel
+mysqlclient   # only needed for: python main.py --export
